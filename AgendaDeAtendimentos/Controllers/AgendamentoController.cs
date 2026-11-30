@@ -32,4 +32,16 @@ public class AgendamentoController : ControllerBase
         var agendamento = await _service.CriarAsync(ProfissionalLogadoId(), entrada);
         return StatusCode(StatusCodes.Status201Created, agendamento);
     }
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(AgendamentoSaida), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<AgendamentoSaida>> ObterPorId(int id)
+    {
+        var agendamento = await _service.ObterPorIdAsync(id, ProfissionalLogadoId());
+        if (agendamento == null)
+            return NotFound();
+
+        return Ok(agendamento);
+    }
 }
