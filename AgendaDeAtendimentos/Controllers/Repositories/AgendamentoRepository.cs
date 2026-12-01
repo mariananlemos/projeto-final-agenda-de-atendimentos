@@ -7,6 +7,7 @@ namespace AgendaDeAtendimentos.Repositories;
 public class AgendamentoRepository : IAgendamentoRepository
 {
     private readonly AppDbContext _context;
+
     public AgendamentoRepository(AppDbContext context)
     {
         _context = context;
@@ -30,5 +31,28 @@ public class AgendamentoRepository : IAgendamentoRepository
     {
         _context.Agendamentos.Add(agendamento);
         await _context.SaveChangesAsync();
+    }
+
+    public async Task<Agendamento?> ObterPorIdAsync(int id, int profissionalId)
+    {
+        return await _context.Agendamentos
+            .Include(a => a.Cliente)
+            .Include(a => a.Servico)
+            .FirstOrDefaultAsync(a => a.Id == id && a.ProfissionalId == profissionalId);
+    }
+
+    public async Task<List<Agendamento>> ListarPorDataAsync(int profissionalId, DateTime data)
+    {
+        var inicioDia = data.Date;
+        var fimDia = inicioDia.AddDays(1);
+
+        return await _context.Agendamentos
+            .Include(a => a.Cliente)
+            .Include(a => a.Servico)
+            .Where(a => a.ProfissionalId == profissionalId
+                     && a.DataHoraInicio >= inicioDia
+                     && a.DataHoraInicio < fimDia)
+            .OrderBy(a => a.DataHoraInicio)
+            .ToListAsync();
     }
 }

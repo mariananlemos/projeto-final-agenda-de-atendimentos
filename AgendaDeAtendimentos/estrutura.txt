@@ -1,0 +1,453 @@
+Listagem de caminhos de pasta
+O número de série do volume é 846B-DF1C
+C:.
+¦   AgendaApi.db
+¦   AgendaDeAtendimentos.csproj
+¦   AgendaDeAtendimentos.http
+¦   appsettings.Development.json
+¦   appsettings.json
+¦   estrutura.txt
+¦   Program.cs
+¦   
++---Account
+¦       Authenticate.cs
+¦       IAuthenticate.cs
+¦       
++---bin
+¦   +---Debug
+¦       +---net10.0
+¦           ¦   AgendaDeAtendimentos.deps.json
+¦           ¦   AgendaDeAtendimentos.dll
+¦           ¦   AgendaDeAtendimentos.exe
+¦           ¦   AgendaDeAtendimentos.pdb
+¦           ¦   AgendaDeAtendimentos.runtimeconfig.json
+¦           ¦   AgendaDeAtendimentos.staticwebassets.endpoints.json
+¦           ¦   appsettings.Development.json
+¦           ¦   appsettings.json
+¦           ¦   Humanizer.dll
+¦           ¦   Microsoft.AspNetCore.Authentication.JwtBearer.dll
+¦           ¦   Microsoft.AspNetCore.OpenApi.dll
+¦           ¦   Microsoft.Build.Framework.dll
+¦           ¦   Microsoft.CodeAnalysis.CSharp.dll
+¦           ¦   Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+¦           ¦   Microsoft.CodeAnalysis.dll
+¦           ¦   Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll
+¦           ¦   Microsoft.CodeAnalysis.Workspaces.dll
+¦           ¦   Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+¦           ¦   Microsoft.Data.Sqlite.dll
+¦           ¦   Microsoft.EntityFrameworkCore.Abstractions.dll
+¦           ¦   Microsoft.EntityFrameworkCore.Design.dll
+¦           ¦   Microsoft.EntityFrameworkCore.dll
+¦           ¦   Microsoft.EntityFrameworkCore.Relational.dll
+¦           ¦   Microsoft.EntityFrameworkCore.Sqlite.dll
+¦           ¦   Microsoft.Extensions.DependencyModel.dll
+¦           ¦   Microsoft.IdentityModel.Abstractions.dll
+¦           ¦   Microsoft.IdentityModel.JsonWebTokens.dll
+¦           ¦   Microsoft.IdentityModel.Logging.dll
+¦           ¦   Microsoft.IdentityModel.Protocols.dll
+¦           ¦   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+¦           ¦   Microsoft.IdentityModel.Tokens.dll
+¦           ¦   Microsoft.OpenApi.dll
+¦           ¦   Microsoft.VisualStudio.SolutionPersistence.dll
+¦           ¦   Mono.TextTemplating.dll
+¦           ¦   Newtonsoft.Json.dll
+¦           ¦   SQLitePCLRaw.batteries_v2.dll
+¦           ¦   SQLitePCLRaw.core.dll
+¦           ¦   SQLitePCLRaw.provider.e_sqlite3.dll
+¦           ¦   Swashbuckle.AspNetCore.Swagger.dll
+¦           ¦   Swashbuckle.AspNetCore.SwaggerGen.dll
+¦           ¦   Swashbuckle.AspNetCore.SwaggerUI.dll
+¦           ¦   System.CodeDom.dll
+¦           ¦   System.Composition.AttributedModel.dll
+¦           ¦   System.Composition.Convention.dll
+¦           ¦   System.Composition.Hosting.dll
+¦           ¦   System.Composition.Runtime.dll
+¦           ¦   System.Composition.TypedParts.dll
+¦           ¦   System.IdentityModel.Tokens.Jwt.dll
+¦           ¦   
+¦           +---BuildHost-net472
+¦           ¦   ¦   Microsoft.Build.Locator.dll
+¦           ¦   ¦   Microsoft.IO.Redist.dll
+¦           ¦   ¦   Newtonsoft.Json.dll
+¦           ¦   ¦   System.Buffers.dll
+¦           ¦   ¦   System.Collections.Immutable.dll
+¦           ¦   ¦   System.CommandLine.dll
+¦           ¦   ¦   System.Memory.dll
+¦           ¦   ¦   System.Numerics.Vectors.dll
+¦           ¦   ¦   System.Runtime.CompilerServices.Unsafe.dll
+¦           ¦   ¦   System.Threading.Tasks.Extensions.dll
+¦           ¦   ¦   
+¦           ¦   +---cs
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---de
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---es
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---fr
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---it
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---ja
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---ko
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---pl
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---pt-BR
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---ru
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---tr
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---zh-Hans
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---zh-Hant
+¦           ¦           System.CommandLine.resources.dll
+¦           ¦           
+¦           +---BuildHost-netcore
+¦           ¦   ¦   Microsoft.Build.Locator.dll
+¦           ¦   ¦   Newtonsoft.Json.dll
+¦           ¦   ¦   System.Collections.Immutable.dll
+¦           ¦   ¦   System.CommandLine.dll
+¦           ¦   ¦   
+¦           ¦   +---cs
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---de
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---es
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---fr
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---it
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---ja
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---ko
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---pl
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---pt-BR
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---ru
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---tr
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---zh-Hans
+¦           ¦   ¦       System.CommandLine.resources.dll
+¦           ¦   ¦       
+¦           ¦   +---zh-Hant
+¦           ¦           System.CommandLine.resources.dll
+¦           ¦           
+¦           +---cs
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---de
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---es
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---fr
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---it
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---ja
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---ko
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---pl
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---pt-BR
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---ru
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---runtimes
+¦           ¦   +---browser-wasm
+¦           ¦   ¦   +---nativeassets
+¦           ¦   ¦       +---net9.0
+¦           ¦   ¦               e_sqlite3.a
+¦           ¦   ¦               
+¦           ¦   +---linux-arm
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-arm64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-armel
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-mips64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-musl-arm
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-musl-arm64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-musl-riscv64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-musl-s390x
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-musl-x64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-ppc64le
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-riscv64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-s390x
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-x64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---linux-x86
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.so
+¦           ¦   ¦           
+¦           ¦   +---maccatalyst-arm64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.dylib
+¦           ¦   ¦           
+¦           ¦   +---maccatalyst-x64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.dylib
+¦           ¦   ¦           
+¦           ¦   +---osx-arm64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.dylib
+¦           ¦   ¦           
+¦           ¦   +---osx-x64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           libe_sqlite3.dylib
+¦           ¦   ¦           
+¦           ¦   +---win-arm64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           e_sqlite3.dll
+¦           ¦   ¦           
+¦           ¦   +---win-x64
+¦           ¦   ¦   +---native
+¦           ¦   ¦           e_sqlite3.dll
+¦           ¦   ¦           
+¦           ¦   +---win-x86
+¦           ¦       +---native
+¦           ¦               e_sqlite3.dll
+¦           ¦               
+¦           +---tr
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---zh-Hans
+¦           ¦       Microsoft.CodeAnalysis.CSharp.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦           ¦       Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦           ¦       
+¦           +---zh-Hant
+¦                   Microsoft.CodeAnalysis.CSharp.resources.dll
+¦                   Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+¦                   Microsoft.CodeAnalysis.resources.dll
+¦                   Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+¦                   Microsoft.CodeAnalysis.Workspaces.resources.dll
+¦                   
++---Controllers
+¦   ¦   AgendamentoController.cs
+¦   ¦   ClienteController.cs
+¦   ¦   ExpedienteController.cs
+¦   ¦   ProfissionalController.cs
+¦   ¦   ServicoController.cs
+¦   ¦   
+¦   +---Repositories
+¦       ¦   AgendamentoRepository.cs
+¦       ¦   ClienteRepository.cs
+¦       ¦   ExpedienteRepository.cs
+¦       ¦   IAgendamentoRepository.cs
+¦       ¦   IClienteRepository.cs
+¦       ¦   IExpedienteRepository.cs
+¦       ¦   IProfissionalRepository.cs
+¦       ¦   IServicoRepository.cs
+¦       ¦   ProfissionalRepository.cs
+¦       ¦   ServicoRepository.cs
+¦       ¦   
+¦       +---Service
+¦               AgendamentoService.cs
+¦               ClienteService.cs
+¦               ExpedienteService.cs
+¦               IAgendamentoService.cs
+¦               IClienteService.cs
+¦               IExpedienteService.cs
+¦               IProfissionalService.cs
+¦               IServicoService.cs
+¦               ProfissionalService.cs
+¦               ServicoService.cs
+¦               
++---Data
+¦       AppDbContext.cs
+¦       
++---DTOs
+¦       AgendamentoDTO.cs
+¦       ClienteDTO.cs
+¦       ErroDTO.cs
+¦       ExpedienteDTO.cs
+¦       ProfissionalDTO.cs
+¦       ServicoDTO.cs
+¦       
++---Exceptions
+¦       ValidacaoException.cs
+¦       
++---Migrations
+¦       20261110235542_CriacaoTabelaProfissionals.cs
+¦       20261110235542_CriacaoTabelaProfissionals.Designer.cs
+¦       20261112003354_AdicionarColunaSenhaTabelaProfissional.cs
+¦       20261112003354_AdicionarColunaSenhaTabelaProfissional.Designer.cs
+¦       20261113233530_AdicionarSenhasHash.cs
+¦       20261113233530_AdicionarSenhasHash.Designer.cs
+¦       20261121033036_CriaTabelasServicoEAgendamentoCompleto.cs
+¦       20261121033036_CriaTabelasServicoEAgendamentoCompleto.Designer.cs
+¦       AppDbContextModelSnapshot.cs
+¦       
++---Models
+¦       Agendamento.cs
+¦       Cliente.cs
+¦       Expediente.cs
+¦       Profissional.cs
+¦       ProfissionalLogin.cs
+¦       Servico.cs
+¦       StatusAgendamento.cs
+¦       
++---obj
+¦   ¦   AgendaDeAtendimentos.csproj.nuget.dgspec.json
+¦   ¦   AgendaDeAtendimentos.csproj.nuget.g.props
+¦   ¦   AgendaDeAtendimentos.csproj.nuget.g.targets
+¦   ¦   project.assets.json
+¦   ¦   project.nuget.cache
+¦   ¦   
+¦   +---Debug
+¦       +---net10.0
+¦           ¦   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+¦           ¦   AgendaDe.8E50E920.Up2Date
+¦           ¦   AgendaDeAtendimentos.AssemblyInfo.cs
+¦           ¦   AgendaDeAtendimentos.AssemblyInfoInputs.cache
+¦           ¦   AgendaDeAtendimentos.assets.cache
+¦           ¦   AgendaDeAtendimentos.csproj.AssemblyReference.cache
+¦           ¦   AgendaDeAtendimentos.csproj.CoreCompileInputs.cache
+¦           ¦   AgendaDeAtendimentos.csproj.FileListAbsolute.txt
+¦           ¦   AgendaDeAtendimentos.dll
+¦           ¦   AgendaDeAtendimentos.GeneratedMSBuildEditorConfig.editorconfig
+¦           ¦   AgendaDeAtendimentos.genruntimeconfig.cache
+¦           ¦   AgendaDeAtendimentos.GlobalUsings.g.cs
+¦           ¦   AgendaDeAtendimentos.MvcApplicationPartsAssemblyInfo.cache
+¦           ¦   AgendaDeAtendimentos.MvcApplicationPartsAssemblyInfo.cs
+¦           ¦   AgendaDeAtendimentos.pdb
+¦           ¦   AgendaDeAtendimentos.sourcelink.json
+¦           ¦   apphost.exe
+¦           ¦   rjsmcshtml.dswa.cache.json
+¦           ¦   rjsmrazor.dswa.cache.json
+¦           ¦   rpswa.dswa.cache.json
+¦           ¦   staticwebassets.build.endpoints.json
+¦           ¦   staticwebassets.build.json
+¦           ¦   staticwebassets.build.json.cache
+¦           ¦   swae.build.ex.cache
+¦           ¦   
+¦           +---ref
+¦           ¦       AgendaDeAtendimentos.dll
+¦           ¦       
+¦           +---refint
+¦           ¦       AgendaDeAtendimentos.dll
+¦           ¦       
+¦           +---staticwebassets
++---Properties
+        launchSettings.json
+        

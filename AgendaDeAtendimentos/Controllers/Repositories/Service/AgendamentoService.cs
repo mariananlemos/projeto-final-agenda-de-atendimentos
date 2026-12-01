@@ -89,4 +89,21 @@ public class AgendamentoService : IAgendamentoService
             Status = agendamento.Status.ToString()
         };
     }
+    public async Task<List<AgendamentoSaida>> ListarPorDataAsync(int profissionalId, DateTime data)
+    {
+        var agendamentos = await _agendamentoRepository.ListarPorDataAsync(profissionalId, data);
+
+        return agendamentos.Select(a => new AgendamentoSaida
+        {
+            Id = a.Id,
+            ClienteId = a.ClienteId,
+            NomeCliente = a.Cliente?.Nome ?? string.Empty,
+            ServicoId = a.ServicoId,
+            NomeServico = a.Servico?.Nome ?? string.Empty,
+            DataHoraInicio = a.DataHoraInicio,
+            DataHoraFim = a.DataHoraFim,
+            PrecoCobrado = a.PrecoCobrado,
+            Status = a.Status.ToString()
+        }).ToList();
+    }
 }
