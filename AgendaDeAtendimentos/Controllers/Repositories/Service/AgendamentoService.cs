@@ -89,4 +89,10 @@ public class AgendamentoService : IAgendamentoService
             Status = agendamento.Status.ToString()
         };
     }
+
+    public async Task<FaturamentoSaida> ObterFaturamentoAsync(int profissionalId, int ano, int mes)
+    {
+        var (total, quantidade) = await _agendamentoRepository.ObterFaturamentoAsync(profissionalId, ano, mes);
+        return new FaturamentoSaida { Total = total, Quantidade = quantidade };
+    }
 }

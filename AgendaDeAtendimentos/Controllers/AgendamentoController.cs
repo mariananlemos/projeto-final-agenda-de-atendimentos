@@ -32,4 +32,13 @@ public class AgendamentoController : ControllerBase
         var agendamento = await _service.CriarAsync(ProfissionalLogadoId(), entrada);
         return StatusCode(StatusCodes.Status201Created, agendamento);
     }
+
+    [HttpGet("/api/faturamento")]
+    [ProducesResponseType(typeof(FaturamentoSaida), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<FaturamentoSaida>> ObterFaturamento([FromQuery] int ano, [FromQuery] int mes)
+    {
+        var faturamento = await _service.ObterFaturamentoAsync(ProfissionalLogadoId(), ano, mes);
+        return Ok(faturamento);
+    }
 }
