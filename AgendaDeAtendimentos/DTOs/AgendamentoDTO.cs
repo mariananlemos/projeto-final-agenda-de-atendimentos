@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AgendaDeAtendimentos.Models;
 
 namespace AgendaDeAtendimentos.DTO;
 
@@ -27,4 +28,10 @@ public class AgendamentoSaida
     public DateTime DataHoraFim { get; set; }
     public decimal PrecoCobrado { get; set; }
     public string Status { get; set; } = string.Empty;
+}
+
+public class AgendamentoStatusEntrada
+{
+    [Required(ErrorMessage = "O status é obrigatório.")]
+    public StatusAgendamento Status { get; set; }
 }
