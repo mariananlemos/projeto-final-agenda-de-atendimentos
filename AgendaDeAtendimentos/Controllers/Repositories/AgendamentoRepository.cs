@@ -31,4 +31,12 @@ public class AgendamentoRepository : IAgendamentoRepository
         _context.Agendamentos.Add(agendamento);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<Agendamento?> ObterPorIdAsync(int id, int profissionalId)
+    {
+        return await _context.Agendamentos
+            .Include(a => a.Cliente)
+            .Include(a => a.Servico)
+            .FirstOrDefaultAsync(a => a.Id == id && a.ProfissionalId == profissionalId);
+    }
 }
