@@ -92,7 +92,29 @@ public class AgendamentoService : IAgendamentoService
 
     public async Task<FaturamentoSaida> ObterFaturamentoAsync(int profissionalId, int ano, int mes)
     {
+        if (mes < 1 || mes > 12)
+           throw new ValidacaoException("mes", "O mês deve ser um número de 1 a 12.");
+           
         var (total, quantidade) = await _agendamentoRepository.ObterFaturamentoAsync(profissionalId, ano, mes);
         return new FaturamentoSaida { Total = total, Quantidade = quantidade };
+    }    
+    public async Task<AgendamentoSaida?> ObterPorIdAsync(int id, int profissionalId)
+    {
+        var agendamento = await _agendamentoRepository.ObterPorIdAsync(id, profissionalId);
+        if (agendamento == null)
+            return null;
+
+        return new AgendamentoSaida
+        {
+            Id = agendamento.Id,
+            ClienteId = agendamento.ClienteId,
+            NomeCliente = agendamento.Cliente?.Nome ?? string.Empty,
+            ServicoId = agendamento.ServicoId,
+            NomeServico = agendamento.Servico?.Nome ?? string.Empty,
+            DataHoraInicio = agendamento.DataHoraInicio,
+            DataHoraFim = agendamento.DataHoraFim,
+            PrecoCobrado = agendamento.PrecoCobrado,
+            Status = agendamento.Status.ToString()
+        };
     }
 }

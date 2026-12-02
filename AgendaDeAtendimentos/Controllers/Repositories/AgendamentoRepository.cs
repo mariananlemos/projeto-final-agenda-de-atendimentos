@@ -42,5 +42,11 @@ public class AgendamentoRepository : IAgendamentoRepository
             .ToListAsync();
 
         return (agendamentos.Sum(a => a.PrecoCobrado), agendamentos.Count);
+    public async Task<Agendamento?> ObterPorIdAsync(int id, int profissionalId)
+    {
+        return await _context.Agendamentos
+            .Include(a => a.Cliente)
+            .Include(a => a.Servico)
+            .FirstOrDefaultAsync(a => a.Id == id && a.ProfissionalId == profissionalId);
     }
 }
