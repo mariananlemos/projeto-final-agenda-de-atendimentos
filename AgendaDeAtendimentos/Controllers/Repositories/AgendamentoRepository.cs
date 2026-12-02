@@ -42,6 +42,7 @@ public class AgendamentoRepository : IAgendamentoRepository
             .ToListAsync();
 
         return (agendamentos.Sum(a => a.PrecoCobrado), agendamentos.Count);
+    }
     public async Task AtualizarAsync(Agendamento agendamento)
     {
         _context.Agendamentos.Update(agendamento);
