@@ -90,6 +90,14 @@ public class AgendamentoService : IAgendamentoService
         };
     }
 
+    public async Task<FaturamentoSaida> ObterFaturamentoAsync(int profissionalId, int ano, int mes)
+    {
+        if (mes < 1 || mes > 12)
+           throw new ValidacaoException("mes", "O mês deve ser um número de 1 a 12.");
+           
+        var (total, quantidade) = await _agendamentoRepository.ObterFaturamentoAsync(profissionalId, ano, mes);
+        return new FaturamentoSaida { Total = total, Quantidade = quantidade };
+    }    
     public async Task<List<AgendamentoSaida>> ListarPorDataAsync(int profissionalId, DateTime data)
     {
         var agendamentos = await _agendamentoRepository.ListarPorDataAsync(profissionalId, data);

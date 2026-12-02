@@ -29,6 +29,10 @@ public class AgendamentoSaida
     public decimal PrecoCobrado { get; set; }
     public string Status { get; set; } = string.Empty;
 }
+public class FaturamentoSaida
+{
+    public decimal Total { get; set; }
+    public int Quantidade { get; set; }
 
 public class AgendamentoStatusEntrada
 {

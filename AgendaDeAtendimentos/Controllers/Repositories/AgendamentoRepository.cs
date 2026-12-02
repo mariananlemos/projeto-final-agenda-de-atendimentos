@@ -32,6 +32,16 @@ public class AgendamentoRepository : IAgendamentoRepository
         await _context.SaveChangesAsync();
     }
 
+    public async Task<(decimal Total, int Quantidade)> ObterFaturamentoAsync(int profissionalId, int ano, int mes)
+    {
+        var agendamentos = await _context.Agendamentos
+            .Where(a => a.ProfissionalId == profissionalId
+                    && a.Status == StatusAgendamento.Concluido
+                    && a.DataHoraInicio.Year == ano
+                    && a.DataHoraInicio.Month == mes)
+            .ToListAsync();
+
+        return (agendamentos.Sum(a => a.PrecoCobrado), agendamentos.Count);
     public async Task AtualizarAsync(Agendamento agendamento)
     {
         _context.Agendamentos.Update(agendamento);
