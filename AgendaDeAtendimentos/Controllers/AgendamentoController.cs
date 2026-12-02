@@ -32,6 +32,16 @@ public class AgendamentoController : ControllerBase
         var agendamento = await _service.CriarAsync(ProfissionalLogadoId(), entrada);
         return StatusCode(StatusCodes.Status201Created, agendamento);
     }
+
+    [HttpGet("/api/agenda")]
+    [ProducesResponseType(typeof(List<AgendamentoSaida>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<List<AgendamentoSaida>>> ListarPorData([FromQuery] DateTime data)
+    {
+        var agendamentos = await _service.ListarPorDataAsync(ProfissionalLogadoId(), data);
+        return Ok(agendamentos);
+    }
+
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(AgendamentoSaida), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -41,7 +51,6 @@ public class AgendamentoController : ControllerBase
         var agendamento = await _service.ObterPorIdAsync(id, ProfissionalLogadoId());
         if (agendamento == null)
             return NotFound();
-
         return Ok(agendamento);
     }
 }
