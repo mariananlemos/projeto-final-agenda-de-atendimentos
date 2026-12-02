@@ -33,7 +33,7 @@ public class FaturamentoSaida
 {
     public decimal Total { get; set; }
     public int Quantidade { get; set; }
-
+}
 public class AgendamentoStatusEntrada
 {
     [Required(ErrorMessage = "O status é obrigatório.")]
