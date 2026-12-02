@@ -13,7 +13,6 @@ public class AgendamentoRepository : IAgendamentoRepository
         _context = context;
     }
 
-    // Busca todos os agendamentos do dia que NÃO foram cancelados (Agendado, Concluído e Faltou ocupam horário)
     public async Task<List<Agendamento>> ListarAtivosPorDataAsync(int profissionalId, DateTime data)
     {
         var inicioDia = data.Date;
@@ -30,6 +29,12 @@ public class AgendamentoRepository : IAgendamentoRepository
     public async Task CadastrarAsync(Agendamento agendamento)
     {
         _context.Agendamentos.Add(agendamento);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task AtualizarAsync(Agendamento agendamento)
+    {
+        _context.Agendamentos.Update(agendamento);
         await _context.SaveChangesAsync();
     }
 

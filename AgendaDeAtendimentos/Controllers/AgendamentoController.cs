@@ -33,6 +33,20 @@ public class AgendamentoController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, agendamento);
     }
 
+    [HttpPatch("{id}/status")]
+    [ProducesResponseType(typeof(AgendamentoSaida), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<AgendamentoSaida>> AtualizarStatus(int id, AgendamentoStatusEntrada entrada)
+     {
+         var agendamento = await _service.AtualizarStatusAsync(id, ProfissionalLogadoId(), entrada.Status);
+
+         if (agendamento == null)
+             return NotFound();
+
+         return Ok(agendamento);
+     }
     [HttpGet("/api/agenda")]
     [ProducesResponseType(typeof(List<AgendamentoSaida>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
