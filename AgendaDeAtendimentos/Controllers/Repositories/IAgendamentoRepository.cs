@@ -9,4 +9,5 @@ public interface IAgendamentoRepository
     Task AtualizarAsync(Agendamento agendamento);
     Task<Agendamento?> ObterPorIdAsync(int id, int profissionalId);
     Task<List<Agendamento>> ListarPorDataAsync(int profissionalId, DateTime data);
+    Task<Agendamento?> ObterPorIdAsync(int id, int profissionalId);
 }
