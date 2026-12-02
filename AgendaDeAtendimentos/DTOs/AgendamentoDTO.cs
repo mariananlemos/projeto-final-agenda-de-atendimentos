@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AgendaDeAtendimentos.Models;
 
 namespace AgendaDeAtendimentos.DTO;
 
@@ -32,4 +33,9 @@ public class FaturamentoSaida
 {
     public decimal Total { get; set; }
     public int Quantidade { get; set; }
+
+public class AgendamentoStatusEntrada
+{
+    [Required(ErrorMessage = "O status é obrigatório.")]
+    public StatusAgendamento Status { get; set; }
 }

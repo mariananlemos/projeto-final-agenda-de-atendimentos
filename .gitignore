@@ -3,6 +3,8 @@ obj/
 *.db
 *.db-shm
 *.db-wal
+
+estrutura.txt
 *.user
 .vs/
 *.log

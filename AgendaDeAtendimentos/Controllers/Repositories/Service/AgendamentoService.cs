@@ -98,11 +98,62 @@ public class AgendamentoService : IAgendamentoService
         var (total, quantidade) = await _agendamentoRepository.ObterFaturamentoAsync(profissionalId, ano, mes);
         return new FaturamentoSaida { Total = total, Quantidade = quantidade };
     }    
+    public async Task<List<AgendamentoSaida>> ListarPorDataAsync(int profissionalId, DateTime data)
+    {
+        var agendamentos = await _agendamentoRepository.ListarPorDataAsync(profissionalId, data);
+
+        return agendamentos.Select(a => new AgendamentoSaida
+        {
+            Id = a.Id,
+            ClienteId = a.ClienteId,
+            NomeCliente = a.Cliente?.Nome ?? string.Empty,
+            ServicoId = a.ServicoId,
+            NomeServico = a.Servico?.Nome ?? string.Empty,
+            DataHoraInicio = a.DataHoraInicio,
+            DataHoraFim = a.DataHoraFim,
+            PrecoCobrado = a.PrecoCobrado,
+            Status = a.Status.ToString()
+        }).ToList();
+    }
+
     public async Task<AgendamentoSaida?> ObterPorIdAsync(int id, int profissionalId)
     {
         var agendamento = await _agendamentoRepository.ObterPorIdAsync(id, profissionalId);
         if (agendamento == null)
             return null;
+
+        return new AgendamentoSaida
+        {
+            Id = agendamento.Id,
+            ClienteId = agendamento.ClienteId,
+            NomeCliente = agendamento.Cliente?.Nome ?? string.Empty,
+            ServicoId = agendamento.ServicoId,
+            NomeServico = agendamento.Servico?.Nome ?? string.Empty,
+            DataHoraInicio = agendamento.DataHoraInicio,
+            DataHoraFim = agendamento.DataHoraFim,
+            PrecoCobrado = agendamento.PrecoCobrado,
+            Status = agendamento.Status.ToString()
+        };
+    }
+
+    public async Task<AgendamentoSaida?> AtualizarStatusAsync(int id, int profissionalId, StatusAgendamento novoStatus)
+    {
+        var agendamento = await _agendamentoRepository.ObterPorIdAsync(id, profissionalId);
+        if (agendamento == null)
+            return null;
+
+        if (agendamento.Status != StatusAgendamento.Agendado)
+            throw new ValidacaoException("status", "Apenas agendamentos com status 'Agendado' podem ser alterados.");
+
+        if (novoStatus != StatusAgendamento.Concluido &&
+            novoStatus != StatusAgendamento.Cancelado &&
+            novoStatus != StatusAgendamento.Faltou)
+        {
+            throw new ValidacaoException("status", "Status inválido. Permitidos: Concluido, Cancelado ou Faltou.");
+        }
+
+        agendamento.Status = novoStatus;
+        await _agendamentoRepository.AtualizarAsync(agendamento);
 
         return new AgendamentoSaida
         {
