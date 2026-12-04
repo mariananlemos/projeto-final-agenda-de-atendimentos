@@ -16,6 +16,7 @@ using AgendaDeAtendimentos.Services;
 using Microsoft.AspNetCore.Mvc;
 using AgendaDeAtendimentos.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,8 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddControllers()
+    // o status do agendamento é aceito e mostrado pelo nome ("Concluido") em vez de número
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
     .ConfigureApiBehaviorOptions(options =>
     {
         // padroniza o erro 400 de validação dos DTOs:
@@ -80,7 +83,9 @@ builder.Services.AddSwaggerGen(options =>
     }
 );
 
-builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data Source=AgendaApi.db"));
+// a string de conexão vem dos user-secrets (no computador) ou de variável de ambiente (na nuvem)
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connectionString));
 
 var jwtKey = builder.Configuration["Jwt:Key"];
 
@@ -121,6 +126,13 @@ builder.Services.AddScoped<IAgendamentoService, AgendamentoService>();
 
 var app = builder.Build();
 
+// cria/atualiza o banco com as migrations quando a API sobe (assim funciona na nuvem também)
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
+}
+
 app.UseExceptionHandler(erroApp =>
 {
     erroApp.Run(async context =>
@@ -149,12 +161,13 @@ app.UseExceptionHandler(erroApp =>
     });
 });
 
-// Configure the HTTP request pipeline.
+// o Swagger fica ligado também na nuvem, porque a demonstração é feita pelo Swagger publicado
+app.UseSwagger();
+app.UseSwaggerUI();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
@@ -165,3 +178,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// deixa a classe Program visível para os testes de endpoint (WebApplicationFactory)
+public partial class Program { }

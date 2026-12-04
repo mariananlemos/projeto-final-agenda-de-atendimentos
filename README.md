@@ -154,12 +154,15 @@ git clone https://github.com/mariananlemos/projeto-final-agenda-de-atendimentos
 cd projeto-final-agenda-de-atendimentos
 ```
 
-### 2. Configurar a chave JWT (user-secrets)
+### 2. Configurar os segredos (user-secrets)
+
+A chave do JWT e a string de conexão ficam fora do código:
 
 ```bash
 cd AgendaDeAtendimentos
 dotnet user-secrets init
 dotnet user-secrets set "Jwt:Key" "uma-chave-longa-com-pelo-menos-32-caracteres"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=AgendaApi.db"
 ```
 
 ### 3. Aplicar as migrations (criar o banco SQLite)
