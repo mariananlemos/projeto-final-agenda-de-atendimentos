@@ -14,6 +14,8 @@ using AgendaDeAtendimentos.DTO;
 using AgendaDeAtendimentos.Repositories;
 using AgendaDeAtendimentos.Services;
 using Microsoft.AspNetCore.Mvc;
+using AgendaDeAtendimentos.Exceptions;
+using Microsoft.AspNetCore.Diagnostics;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -118,6 +120,34 @@ builder.Services.AddScoped<IAgendamentoRepository, AgendamentoRepository>();
 builder.Services.AddScoped<IAgendamentoService, AgendamentoService>();
 
 var app = builder.Build();
+
+app.UseExceptionHandler(erroApp =>
+{
+    erroApp.Run(async context =>
+    {
+        var excecao = context.Features.Get<IExceptionHandlerFeature>()?.Error;
+
+        if (excecao is ValidacaoException validacaoEx)
+        {
+            context.Response.StatusCode = StatusCodes.Status400BadRequest;
+
+            var resposta = new ErroResposta
+            {
+                Mensagem = "Dados inválidos.",
+                Erros =
+                [
+                    new ErroCampo
+                    {
+                        Campo = validacaoEx.Campo,
+                        Mensagem = validacaoEx.Message
+                    }
+                ]
+            };
+
+            await context.Response.WriteAsJsonAsync(resposta);
+        }
+    });
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
