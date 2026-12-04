@@ -25,15 +25,16 @@ public class ProfissionalController : ControllerBase
     //[Authorize]
     public async Task<IActionResult> BuscarProfissionalPorId(ProfissionalLogin profissionalLogin)
     {
+        // login errado devolve 401 (acesso negado), sem dizer se o erro foi no login ou na senha
         var profissional = await _authenticate.BuscarProfissionalPorLogin(profissionalLogin.Login);
         if(profissional == null)
         {
-            return BadRequest(new {message = "Credenciais inválidas."});
+            return Unauthorized(new {message = "Credenciais inválidas."});
         }
         var profissionalValido = await _authenticate.AuthenticateAsync(profissionalLogin.Login, profissionalLogin.Senha);
         if(!profissionalValido)
         {
-            return BadRequest(new {message = "Credenciais inválidas."});
+            return Unauthorized(new {message = "Credenciais inválidas."});
         }
 
         var token = _authenticate.GenerateToken(profissional.Id, profissional.Login.ToLower());
