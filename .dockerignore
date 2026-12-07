@@ -1,0 +1,8 @@
+# não manda para o Docker arquivos gerados nem o banco local
+**/bin/
+**/obj/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.git/
+.vs/
