@@ -9,7 +9,9 @@ public class ProfissionalCadastro
     [Required(ErrorMessage = "O nome é um campo obrigatório.")]
     public string Nome {get; set;}
 
+    // o login da profissional é o e-mail dela (o enunciado pede e-mail único)
     [Required(ErrorMessage = "O login é um campo obrigatório.")]
+    [EmailAddress(ErrorMessage = "O login deve ser um e-mail válido.")]
     public string Login {get; set;}
 
     [Required(ErrorMessage = "A senha é um campo obrigatório")]

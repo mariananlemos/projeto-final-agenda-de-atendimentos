@@ -18,7 +18,7 @@ public class EndpointTests : IClassFixture<ApiDeTeste>
     // cadastra uma profissional nova e devolve o token dela
     private async Task<string> CadastrarEPegarToken()
     {
-        var login = "prof" + Guid.NewGuid().ToString("N").Substring(0, 8);
+        var login = "prof" + Guid.NewGuid().ToString("N").Substring(0, 8) + "@teste.com";
 
         var resposta = await _client.PostAsJsonAsync("/api/Profissional/Cadastro", new
         {
@@ -50,11 +50,44 @@ public class EndpointTests : IClassFixture<ApiDeTeste>
     }
 
     [Fact]
+    public async Task Cadastro_Com_Login_Que_Nao_E_Email_Retorna_400()
+    {
+        var resposta = await _client.PostAsJsonAsync("/api/Profissional/Cadastro", new
+        {
+            nome = "Profissional Teste",
+            login = "semarroba",
+            senha = "senha12345"
+        });
+
+        Assert.Equal(HttpStatusCode.BadRequest, resposta.StatusCode);
+        var json = await resposta.Content.ReadFromJsonAsync<JsonElement>();
+        var campos = json.GetProperty("erros").EnumerateArray().Select(e => e.GetProperty("campo").GetString());
+        Assert.Contains("login", campos);
+    }
+
+    [Fact]
+    public async Task Cadastro_Com_Email_Repetido_E_Recusado()
+    {
+        var dados = new
+        {
+            nome = "Profissional Teste",
+            login = "repetida" + Guid.NewGuid().ToString("N").Substring(0, 8) + "@teste.com",
+            senha = "senha12345"
+        };
+
+        var primeira = await _client.PostAsJsonAsync("/api/Profissional/Cadastro", dados);
+        var segunda = await _client.PostAsJsonAsync("/api/Profissional/Cadastro", dados);
+
+        Assert.Equal(HttpStatusCode.OK, primeira.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, segunda.StatusCode);
+    }
+
+    [Fact]
     public async Task Login_Com_Senha_Errada_Retorna_401()
     {
         var resposta = await _client.PostAsJsonAsync("/api/Profissional/Login-Credenciais", new
         {
-            login = "ninguem",
+            login = "ninguem@teste.com",
             senha = "senhaerrada"
         });
 
