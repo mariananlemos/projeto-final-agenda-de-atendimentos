@@ -22,15 +22,28 @@ public class ExpedienteController : ControllerBase
         return int.Parse(User.FindFirst("id")!.Value);
     }
 
+    /// <summary>
+    /// Lista o expediente da semana da profissional logada.
+    /// </summary>
     [HttpGet]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<List<ExpedienteSaida>>> Listar()
     {
         var expedientes = await _service.ListarAsync(ProfissionalLogadoId());
         return Ok(expedientes);
     }
 
+    /// <summary>
+    /// Cadastra ou altera o expediente de um dia da semana (horário de início e de fim).
+    /// Dia sem expediente não permite atendimentos.
+    /// </summary>
+    /// <param name="dia">Dia da semana: 0 = domingo, 1 = segunda ... 6 = sábado</param>
     // {dia}: 0 = domingo, 1 = segunda ... 6 = sábado
     [HttpPut("{dia}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<ExpedienteSaida>> Salvar(int dia, ExpedienteEntrada expedienteEntrada)
     {
         try
@@ -44,7 +57,15 @@ public class ExpedienteController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// Remove o expediente de um dia da semana.
+    /// </summary>
+    /// <param name="dia">Dia da semana: 0 = domingo, 1 = segunda ... 6 = sábado</param>
     [HttpDelete("{dia}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Excluir(int dia)
     {
         try

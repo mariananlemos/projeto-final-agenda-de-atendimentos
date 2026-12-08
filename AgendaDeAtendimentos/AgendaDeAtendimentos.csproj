@@ -5,6 +5,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>29aa6794-83cc-4663-9ae6-aaba5781e78d</UserSecretsId>
+    <!-- gera o arquivo XML com os comentários /// para o Swagger mostrar as descrições e exemplos -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- não avisa sobre métodos e parâmetros sem comentário (só documentamos as rotas e os DTOs) -->
+    <NoWarn>$(NoWarn);1591;1573</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

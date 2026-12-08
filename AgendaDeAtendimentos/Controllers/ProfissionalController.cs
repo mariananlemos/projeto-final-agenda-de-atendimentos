@@ -21,8 +21,15 @@ public class ProfissionalController : ControllerBase
         _authenticate = authenticate;
     }
 
+    /// <summary>
+    /// Login: recebe o e-mail (campo login) e a senha e devolve o token.
+    /// Dados errados respondem 401, sem dizer se o erro foi no e-mail ou na senha.
+    /// </summary>
     [HttpPost("Login-Credenciais")]
     //[Authorize]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> BuscarProfissionalPorId(ProfissionalLogin profissionalLogin)
     {
         // login errado devolve 401 (acesso negado), sem dizer se o erro foi no login ou na senha
@@ -41,7 +48,13 @@ public class ProfissionalController : ControllerBase
         return Ok(new {Nome = profissional.Nome, Token = token});
     }
 
+    /// <summary>
+    /// Cadastra a profissional e devolve o token.
+    /// O login deve ser um e-mail único e a senha precisa ter pelo menos 8 caracteres.
+    /// </summary>
     [HttpPost("Cadastro")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> CadastrarProfissional(ProfissionalCadastro profissionalCadastro)
     {
         if(!ModelState.IsValid)

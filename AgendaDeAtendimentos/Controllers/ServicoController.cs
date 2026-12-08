@@ -23,6 +23,9 @@ public class ServicoController : ControllerBase
         return int.Parse(User.FindFirst("id")!.Value);
     }
 
+    /// <summary>
+    /// Lista os serviços da profissional logada.
+    /// </summary>
     [HttpGet]
     [ProducesResponseType(typeof(List<ServicoSaida>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -32,6 +35,10 @@ public class ServicoController : ControllerBase
         return Ok(servicos);
     }
 
+    /// <summary>
+    /// Consulta um serviço pelo id.
+    /// </summary>
+    /// <param name="id">Id do serviço</param>
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(ServicoSaida), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErroResposta), StatusCodes.Status404NotFound)]
@@ -46,6 +53,10 @@ public class ServicoController : ControllerBase
         return Ok(servico);
     }
 
+    /// <summary>
+    /// Cadastra um serviço. Nome de 2 a 100 caracteres, duração de pelo menos 5 minutos
+    /// em múltiplos de 5 e preço não negativo.
+    /// </summary>
     [HttpPost]
     [ProducesResponseType(typeof(ServicoSaida), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -56,6 +67,10 @@ public class ServicoController : ControllerBase
         return CreatedAtAction(nameof(BuscarPorId), new { id = servico.Id }, servico);
     }
 
+    /// <summary>
+    /// Altera um serviço. Agendamentos já feitos continuam com o preço antigo.
+    /// </summary>
+    /// <param name="id">Id do serviço</param>
     [HttpPut("{id}")]
     [ProducesResponseType(typeof(ServicoSaida), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -71,6 +86,10 @@ public class ServicoController : ControllerBase
         return Ok(servico);
     }
 
+    /// <summary>
+    /// Exclui um serviço. Serviço com agendamentos não pode ser excluído (409).
+    /// </summary>
+    /// <param name="id">Id do serviço</param>
     [HttpDelete("{id}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ErroResposta), StatusCodes.Status404NotFound)]
