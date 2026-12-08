@@ -23,6 +23,8 @@ O problema tem três partes: **horários perdidos** (sem visão única, a profis
 
 > A API é o produto final. Não há front-end: quem usa a API é o **Swagger publicado**. A demonstração é feita com a API na nuvem, acessada pelo Swagger público.
 
+🔗 **Swagger publicado:** https://projeto-final-agenda-de-atendimentos.onrender.com/swagger
+
 ## 🎯 MVP (Produto Mínimo Viável)
 
 O MVP fecha o fluxo completo, do cadastro ao resultado:
@@ -35,18 +37,43 @@ O MVP fecha o fluxo completo, do cadastro ao resultado:
 - Agenda do dia
 - Faturamento do mês
 
-**Extras (cortáveis se o prazo apertar):** horários livres, bloqueio de almoço, cancelamento com antecedência mínima.
+**Extra implementado:** horários livres (de 30 em 30 minutos).
+
+**Ficaram para depois:** bloqueio de horário de almoço e cancelamento com antecedência mínima. Sem eles o problema já é resolvido de ponta a ponta, por isso ficaram fora do MVP.
 
 ## 🚀 Tecnologias e Dependências
 
 - **Linguagem:** C# (.NET 10)
 - **Framework web:** ASP.NET Core Web API
 - **ORM:** Entity Framework Core
-- **Banco de Dados:** SQLite (arquivo local, sem necessidade de servidor)
+- **Banco de Dados:** SQLite (arquivo, sem necessidade de servidor)
 - **Autenticação:** JWT (Bearer)
 - **Documentação:** Swagger / OpenAPI
-- **Testes:** xUnit (rodando com `dotnet test`, sem depender do banco publicado)
-- **Versionamento:** Git e GitHub (branches, Conventional Commits, Pull Requests)
+- **Testes:** xUnit + `WebApplicationFactory` (rodando com `dotnet test`, sem depender do banco publicado)
+- **Publicação:** Render, com Docker
+- **Versionamento:** Git e GitHub (branches, Conventional Commits, Pull Requests e Kanban no GitHub Projects)
+
+## 🔌 Endpoints
+
+Todas as rotas, exceto cadastro e login, precisam do token no botão **Authorize** do Swagger.
+
+| Método | Rota | O que faz |
+|---|---|---|
+| POST | `/api/Profissional/Cadastro` | Cadastra a profissional e devolve o token |
+| POST | `/api/Profissional/Login-Credenciais` | Login: devolve o token (ou 401) |
+| GET | `/api/expediente` | Lista o expediente da semana |
+| PUT | `/api/expediente/{dia}` | Cadastra ou altera o expediente do dia (0 = domingo ... 6 = sábado) |
+| DELETE | `/api/expediente/{dia}` | Remove o expediente do dia |
+| GET · POST | `/api/clientes` | Lista e cadastra clientes |
+| GET · PUT · DELETE | `/api/clientes/{id}` | Consulta, altera e exclui cliente (exclusão bloqueada se tiver agendamento) |
+| GET · POST | `/api/servicos` | Lista e cadastra serviços |
+| GET · PUT · DELETE | `/api/servicos/{id}` | Consulta, altera e exclui serviço (exclusão bloqueada se tiver agendamento) |
+| POST | `/api/agendamentos` | Marca um atendimento (calcula o fim, copia o preço, confere expediente e conflito) |
+| GET | `/api/agendamentos/{id}` | Consulta um agendamento |
+| PATCH | `/api/agendamentos/{id}/status` | Muda o status, ex.: `{ "status": "Concluido" }` |
+| GET | `/api/agenda?data=` | Agenda do dia, em ordem de horário |
+| GET | `/api/faturamento?ano=&mes=` | Soma e quantidade dos atendimentos concluídos no mês |
+| GET | `/api/horarios-livres?data=&servicoId=` | Horários livres de 30 em 30 minutos para um serviço |
 
 ## 🗂️ Arquitetura
 
@@ -134,12 +161,14 @@ erDiagram
 8. **Horários livres de 30 em 30 minutos** (só aparece se o atendimento inteiro cabe e não conflita).
 9. **Datas em ISO 8601** (`2026-11-03T10:00:00`).
 10. **Isolamento por profissional:** cada uma vê apenas os próprios dados.
-11. **E-mail único e senha mínima de 8 caracteres** (guardada só como hash).
+11. **Login único e senha mínima de 8 caracteres** (guardada só como hash).
 
 ## 🔐 Autenticação e Segurança
 
 - Senha guardada apenas como hash (HMAC-SHA512 com salt).
 - Todas as rotas protegidas por token JWT, exceto cadastro e login. Sem token ou token inválido → **401**.
+- Login com dados errados → **401**, sem dizer se o erro foi no login ou na senha.
+- Dado inválido → **400**, com a mensagem apontando o campo: `{ "mensagem": "Dados inválidos.", "erros": [{ "campo": "nome", "mensagem": "..." }] }`.
 - Segredos (chave JWT, strings de conexão) fora do código, via **user-secrets** ou variáveis de ambiente.
 - Botão **Authorize** configurado no Swagger.
 
@@ -165,34 +194,49 @@ dotnet user-secrets set "Jwt:Key" "uma-chave-longa-com-pelo-menos-32-caracteres"
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=AgendaApi.db"
 ```
 
-### 3. Aplicar as migrations (criar o banco SQLite)
-
-```bash
-dotnet ef database update
-```
-
-> Se `dotnet ef` não estiver instalado: `dotnet tool install --global dotnet-ef`.
-
-### 4. Executar a API
+### 3. Executar a API
 
 ```bash
 dotnet run
 ```
 
-A API estará rodando. Acesse o Swagger pelo navegador (verifique a porta no terminal, ex: `http://localhost:5292/swagger`).
+O banco SQLite é criado automaticamente pelas migrations quando a API sobe. Acesse o Swagger pelo navegador (verifique a porta no terminal, ex: `http://localhost:5292/swagger`).
 
-### 5. Rodar os testes
+### 4. Rodar os testes
+
+Na pasta raiz do repositório:
 
 ```bash
-dotnet test
+dotnet test AgendaDeAtendimentos.Tests
 ```
+
+Os testes criam o próprio banco (em memória ou num arquivo temporário), então não dependem do banco local nem do publicado.
+
+## ☁️ Publicação
+
+A API está publicada no **Render**, com Docker (`Dockerfile` na raiz do repositório). A cada merge na `main`, o Render publica a nova versão sozinho.
+
+Variáveis de ambiente configuradas no Render (os segredos não ficam no código):
+
+| Variável | Para que serve |
+|---|---|
+| `Jwt__Key` | Chave que assina o token (mais de 32 caracteres) |
+| `ConnectionStrings__DefaultConnection` | Caminho do banco SQLite (`Data Source=/tmp/AgendaApi.db`) |
+| `PORT` | Porta da API (`8080`) |
+
+> No plano grátis, a API "dorme" após 15 minutos sem uso (a primeira chamada demora uns 30 segundos) e o banco é recriado quando o servidor reinicia.
 
 ## 📸 Demonstração
 
-> (Prints ou um gif do Swagger funcionando: login, cadastro de cliente, criação de agendamento, agenda do dia, faturamento.)
+Pelo [Swagger publicado](https://projeto-final-agenda-de-atendimentos.onrender.com/swagger):
 
-![Swagger da API](caminho/para/print1.png)
-![Agenda do dia](caminho/para/print2.png)
+1. `POST /api/Profissional/Cadastro` e copiar o `token`.
+2. **Authorize** e colar o token.
+3. `PUT /api/expediente/1` → `{ "horaInicio": "08:00", "horaFim": "18:00" }` (segunda-feira).
+4. `POST /api/clientes` e `POST /api/servicos`.
+5. `POST /api/agendamentos` → `{ "clienteId": 1, "servicoId": 1, "dataHoraInicio": "2026-12-14T10:00:00" }`.
+6. `PATCH /api/agendamentos/1/status` → `{ "status": "Concluido" }`.
+7. `GET /api/faturamento?ano=2026&mes=12`.
 
 ## 👩‍💻 Equipe e Divisão de Responsabilidades
 
@@ -202,10 +246,10 @@ O desenvolvimento foi colaborativo, com cada integrante responsável por uma par
 
 - Estrutura inicial do projeto (.NET 10, pastas, `Program.cs`, banco de dados).
 - Entidade `Profissional`.
-- `POST /auth/cadastro` (e-mail único, senha de 8+ caracteres guardada só como hash) e `POST /auth/login` (devolve token ou 401).
+- `POST /api/Profissional/Cadastro` (login único, senha de 8+ caracteres guardada só como hash) e `POST /api/Profissional/Login-Credenciais` (devolve token ou 401).
 - Extração da profissional pelo token para isolamento dos dados.
 - **Tarefa geral:** segredos fora do código (user-secrets/variáveis de ambiente) e botão **Authorize** no Swagger.
-- **Testes:** e-mail duplicado, senha curta, login inválido, rota sem token dá 401.
+- **Testes:** login inválido dá 401 e rota sem token dá 401.
 
 ### Mariana Nascimento Lemos — Clientes e Expediente ✅
 
@@ -219,17 +263,17 @@ O desenvolvimento foi colaborativo, com cada integrante responsável por uma par
 
 - Entidades `Servico` e `Agendamento` (tabela que liga cliente e serviço, com dados próprios).
 - **Serviços:** GET, GET por id, POST, PUT, DELETE (bloqueado se tiver agendamento).
-- `POST /agendamentos`: calcula o fim, copia o preço, confere se cabe no expediente e se não há conflito.
+- `POST /api/agendamentos`: calcula o fim, copia o preço, confere se cabe no expediente e se não há conflito.
 - **Tarefa geral:** diagrama das entidades e a parte de modelagem no README.
 - **Testes:** conflito (10:30 recusado, 11:00 aceito), cálculo do fim, fora do expediente.
 
-### Marcia Moreira — Agenda, Status, Faturamento e Publicação 🔄
+### Marcia Moreira — Agenda, Status, Faturamento e Publicação ✅
 
-- `GET /agendamentos/{id}` — consultar agendamento (com isolamento por profissional).
-- `GET /agenda?data=` — listar atendimentos em ordem de horário.
-- `PATCH /agendamentos/{id}/status` — atualizar status (só sai de Agendado; depois não muda mais).
-- `GET /faturamento?ano=&mes=` — soma dos concluídos + quantidade (Faltou não entra).
-- **Extra (cortável):** `GET /horarios-livres?data=&servicoId=` (horários de 30 em 30 min, considerando expediente, duração e conflitos).
+- `GET /api/agendamentos/{id}` — consultar agendamento (com isolamento por profissional).
+- `GET /api/agenda?data=` — listar atendimentos em ordem de horário.
+- `PATCH /api/agendamentos/{id}/status` — atualizar status (só sai de Agendado; depois não muda mais).
+- `GET /api/faturamento?ano=&mes=` — soma dos concluídos + quantidade (Faltou não entra).
+- **Extra:** `GET /api/horarios-livres?data=&servicoId=` (horários de 30 em 30 min, considerando expediente, duração e conflitos).
 - **Tarefa geral:** publicar a API e o banco na nuvem, testar pelo Swagger publicado e montar a base dos testes de endpoint.
 - **Testes:** transições de status, faturamento (R$ 280, Faltou não entra), agenda ordenada, isolamento, testes de integração dos endpoints.
 
