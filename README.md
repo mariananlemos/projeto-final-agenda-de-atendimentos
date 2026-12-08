@@ -161,7 +161,7 @@ erDiagram
 8. **Horários livres de 30 em 30 minutos** (só aparece se o atendimento inteiro cabe e não conflita).
 9. **Datas em ISO 8601** (`2026-11-03T10:00:00`).
 10. **Isolamento por profissional:** cada uma vê apenas os próprios dados.
-11. **Login único e senha mínima de 8 caracteres** (guardada só como hash).
+11. **E-mail único e senha mínima de 8 caracteres** (guardada só como hash). O campo `login` precisa ser um e-mail válido.
 
 ## 🔐 Autenticação e Segurança
 
@@ -230,7 +230,7 @@ Variáveis de ambiente configuradas no Render (os segredos não ficam no código
 
 Pelo [Swagger publicado](https://projeto-final-agenda-de-atendimentos.onrender.com/swagger):
 
-1. `POST /api/Profissional/Cadastro` e copiar o `token`.
+1. `POST /api/Profissional/Cadastro` → `{ "nome": "Ana", "login": "ana@email.com", "senha": "senha12345" }` e copiar o `token`.
 2. **Authorize** e colar o token.
 3. `PUT /api/expediente/1` → `{ "horaInicio": "08:00", "horaFim": "18:00" }` (segunda-feira).
 4. `POST /api/clientes` e `POST /api/servicos`.
@@ -246,10 +246,10 @@ O desenvolvimento foi colaborativo, com cada integrante responsável por uma par
 
 - Estrutura inicial do projeto (.NET 10, pastas, `Program.cs`, banco de dados).
 - Entidade `Profissional`.
-- `POST /api/Profissional/Cadastro` (login único, senha de 8+ caracteres guardada só como hash) e `POST /api/Profissional/Login-Credenciais` (devolve token ou 401).
+- `POST /api/Profissional/Cadastro` (e-mail único como login, senha de 8+ caracteres guardada só como hash) e `POST /api/Profissional/Login-Credenciais` (devolve token ou 401).
 - Extração da profissional pelo token para isolamento dos dados.
 - **Tarefa geral:** segredos fora do código (user-secrets/variáveis de ambiente) e botão **Authorize** no Swagger.
-- **Testes:** login inválido dá 401 e rota sem token dá 401.
+- **Testes:** login que não é e-mail dá 400, e-mail repetido é recusado, login inválido dá 401 e rota sem token dá 401.
 
 ### Mariana Nascimento Lemos — Clientes e Expediente ✅
 
