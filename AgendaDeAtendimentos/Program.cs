@@ -80,6 +80,13 @@ builder.Services.AddSwaggerGen(options =>
         {
             [new OpenApiSecuritySchemeReference("bearer", document)] = []
         });
+
+        // lê os comentários /// <summary> e /// <example> para mostrar descrições e exemplos no Swagger
+        var arquivoXml = Path.Combine(AppContext.BaseDirectory, "AgendaDeAtendimentos.xml");
+        if (File.Exists(arquivoXml))
+        {
+            options.IncludeXmlComments(arquivoXml);
+        }
     }
 );
 

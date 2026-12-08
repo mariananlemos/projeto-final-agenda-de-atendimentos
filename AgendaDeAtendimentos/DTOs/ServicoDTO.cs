@@ -4,13 +4,16 @@ namespace AgendaDeAtendimentos.DTO;
 
 public class ServicoEntrada : IValidatableObject
 {
+    /// <example>Manicure</example>
     [Required(ErrorMessage = "O nome do serviço é obrigatório.")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "O nome deve ter entre 2 e 100 caracteres.")]
     public string Nome { get; set; } = string.Empty;
 
+    /// <example>45</example>
     [Required(ErrorMessage = "A duração é obrigatória.")]
     public int DuracaoMinutos { get; set; }
 
+    /// <example>80.00</example>
     [Required(ErrorMessage = "O preço é obrigatório.")]
     [Range(0, double.MaxValue, ErrorMessage = "O preço não pode ser negativo.")]
     public decimal Preco { get; set; }
