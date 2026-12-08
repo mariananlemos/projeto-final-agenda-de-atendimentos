@@ -65,6 +65,17 @@ public class AgendamentoController : ControllerBase
         return Ok(agendamentos);
     }
 
+    // GET /api/horarios-livres?data=2026-12-14&servicoId=1  →  ["09:00", "11:00", ...]
+    [HttpGet("/api/horarios-livres")]
+    [ProducesResponseType(typeof(List<string>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<List<string>>> ListarHorariosLivres([FromQuery] DateTime data, [FromQuery] int servicoId)
+    {
+        var horarios = await _service.ListarHorariosLivresAsync(ProfissionalLogadoId(), data, servicoId);
+        return Ok(horarios);
+    }
+
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(AgendamentoSaida), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

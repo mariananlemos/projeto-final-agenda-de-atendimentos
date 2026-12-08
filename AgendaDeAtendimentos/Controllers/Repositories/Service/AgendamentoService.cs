@@ -97,7 +97,49 @@ public class AgendamentoService : IAgendamentoService
            
         var (total, quantidade) = await _agendamentoRepository.ObterFaturamentoAsync(profissionalId, ano, mes);
         return new FaturamentoSaida { Total = total, Quantidade = quantidade };
-    }    
+    }
+
+    // Regra 8: horários livres de 30 em 30 minutos, só onde o serviço inteiro cabe
+    // no expediente e não conflita com nenhum agendamento (cancelados não contam)
+    public async Task<List<string>> ListarHorariosLivresAsync(int profissionalId, DateTime data, int servicoId)
+    {
+        var servico = await _servicoRepository.BuscarPorIdAsync(profissionalId, servicoId);
+        if (servico == null)
+        {
+            throw new ValidacaoException("servicoId", "Serviço não encontrado.");
+        }
+
+        var horariosLivres = new List<string>();
+
+        var expediente = await _expedienteService.BuscarExpedienteDoDiaAsync(profissionalId, data);
+        if (expediente == null)
+        {
+            return horariosLivres; // dia sem expediente: nenhum horário
+        }
+
+        var ocupados = await _agendamentoRepository.ListarAtivosPorDataAsync(profissionalId, data.Date);
+
+        var inicio = data.Date + expediente.HoraInicio.ToTimeSpan();
+        var fimDoExpediente = data.Date + expediente.HoraFim.ToTimeSpan();
+
+        // testa cada horário de 30 em 30 minutos enquanto o serviço ainda cabe no expediente
+        while (inicio.AddMinutes(servico.DuracaoMinutos) <= fimDoExpediente)
+        {
+            var fim = inicio.AddMinutes(servico.DuracaoMinutos);
+
+            // mesma regra de conflito do agendamento: novo.inicio < existente.fim e novo.fim > existente.inicio
+            bool temConflito = ocupados.Any(a => inicio < a.DataHoraFim && fim > a.DataHoraInicio);
+            if (!temConflito)
+            {
+                horariosLivres.Add(inicio.ToString("HH:mm"));
+            }
+
+            inicio = inicio.AddMinutes(30);
+        }
+
+        return horariosLivres;
+    }
+
     public async Task<List<AgendamentoSaida>> ListarPorDataAsync(int profissionalId, DateTime data)
     {
         var agendamentos = await _agendamentoRepository.ListarPorDataAsync(profissionalId, data);

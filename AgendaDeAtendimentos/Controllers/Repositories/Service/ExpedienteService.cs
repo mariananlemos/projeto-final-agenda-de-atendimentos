@@ -93,6 +93,11 @@ public class ExpedienteService : IExpedienteService
         return horaInicio >= expediente.HoraInicio && horaFim <= expediente.HoraFim;
     }
 
+    public async Task<Expediente?> BuscarExpedienteDoDiaAsync(int profissionalId, DateTime data)
+    {
+        return await _repository.BuscarPorDiaAsync(profissionalId, (int)data.DayOfWeek);
+    }
+
     private static void ValidarDia(int dia)
     {
         if(dia < 0 || dia > 6)
